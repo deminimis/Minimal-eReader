@@ -79,10 +79,20 @@ void MainWindow::saveComment(const QString& selectedText)
     const int index = m_tabWidget->currentIndex();
     if (index < 0 || selectedText.trimmed().isEmpty()) return;
 
-    bool ok;
-    QString commentText = QInputDialog::getText(this, QStringLiteral("Add Comment"), QStringLiteral("Enter your note:"), QLineEdit::Normal, QString(), &ok);
+    QInputDialog commentDialog(this);
+    commentDialog.setWindowTitle(QStringLiteral("Add Comment"));
+    commentDialog.setLabelText(QStringLiteral("Enter your note:"));
+    commentDialog.setOption(QInputDialog::UsePlainTextEditForTextInput);
+    commentDialog.setMinimumSize(500, 300);
+    commentDialog.resize(650, 420);
+    commentDialog.setSizeGripEnabled(true);
 
-    if (ok && !commentText.isEmpty()) {
+    if (commentDialog.exec() == QDialog::Accepted) {
+        const QString commentText = commentDialog.textValue().trimmed();
+        if (commentText.isEmpty()) {
+            clearSelectionState();
+            return;
+        }
         Document* doc = m_documents.at(index);
         QString notesPath = findNotesPathFor(doc->getFilepath());
         if (notesPath.isEmpty()) {
@@ -120,9 +130,19 @@ void MainWindow::savePageNote()
     const int index = m_tabWidget->currentIndex();
     if (index < 0) return;
 
-    bool ok;
-    QString commentText = QInputDialog::getText(this, QStringLiteral("Add Page Note"), QStringLiteral("Enter your note for this page:"), QLineEdit::Normal, QString(), &ok);
-    if (ok && !commentText.isEmpty()) {
+    QInputDialog noteDialog(this);
+    noteDialog.setWindowTitle(QStringLiteral("Add Page Note"));
+    noteDialog.setLabelText(QStringLiteral("Enter your note for this page:"));
+    noteDialog.setOption(QInputDialog::UsePlainTextEditForTextInput);
+    noteDialog.setMinimumSize(500, 300);
+    noteDialog.resize(650, 420);
+    noteDialog.setSizeGripEnabled(true);
+
+    if (noteDialog.exec() == QDialog::Accepted) {
+        const QString commentText = noteDialog.textValue().trimmed();
+        if (commentText.isEmpty()) {
+            return;
+        }
         Document* doc = m_documents.at(index);
         QString notesPath = findNotesPathFor(doc->getFilepath());
         if (notesPath.isEmpty()) {

@@ -1,0 +1,45 @@
+/build
+/libs
+# Qt generated files
+*.pro.user
+*.pro.user.*
+.qmake.stash
+.qtc_clangd/
+CMakeLists.txt.user*
+
+# Build directories
+build/
+build-*/
+debug/
+release/
+x64/
+Debug/
+Release/
+
+# Compiler output
+*.obj
+*.o
+*.pch
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.lib
+*.dll
+*.exe
+
+# Qt generated source
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*~
